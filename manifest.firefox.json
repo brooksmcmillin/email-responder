@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Gmail Response Assistant",
+  "short_name": "Gmail AI Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered email response generator for Gmail using Claude, ChatGPT, or Gemini. Generate professional email responses or improve your drafts with AI assistance.",
+  "author": "YOUR_NAME_HERE",
+  "homepage_url": "https://YOUR_GITHUB_OR_WEBSITE_HERE",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "https://mail.google.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

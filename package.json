@@ -1,0 +1,22 @@
+{
+  "name": "gmail-response-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered email response generator for Gmail",
+  "scripts": {
+    "generate-icons": "node generate-icons.js"
+  },
+  "keywords": [
+    "gmail",
+    "email",
+    "ai",
+    "chrome-extension",
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "canvas": "^2.11.2"
+  }
+}

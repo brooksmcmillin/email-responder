@@ -1,0 +1,37 @@
+/* Styles for Gmail integration */
+
+.email-assistant-container {
+  display: inline-flex !important;
+  gap: 8px;
+  margin-left: 8px;
+  align-items: center;
+}
+
+.email-assistant-btn {
+  transition: all 0.2s ease;
+}
+
+.email-assistant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  opacity: 0.9;
+}
+
+.email-assistant-btn:active {
+  transform: translateY(0);
+}
+
+.email-assistant-notification {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

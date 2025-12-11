@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail Response Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Gmail Response Assistant</h1>
+
+    <div class="tabs">
+      <button class="tab-button active" data-tab="settings">Settings</button>
+      <button class="tab-button" data-tab="examples">Examples</button>
+      <button class="tab-button" data-tab="instructions">Instructions</button>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content active" id="settings-tab">
+      <h2>API Configuration</h2>
+
+      <div class="form-group">
+        <label for="provider">LLM Provider</label>
+        <select id="provider">
+          <option value="claude">Claude (Anthropic)</option>
+          <option value="openai">ChatGPT (OpenAI)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="Enter your API key">
+        <small class="help-text">Your API key is stored locally and never shared</small>
+      </div>
+
+      <div class="form-group" id="model-group">
+        <label for="model">Model</label>
+        <select id="model">
+          <!-- Options will be populated based on provider -->
+        </select>
+      </div>
+
+      <button id="save-settings" class="btn btn-primary">Save Settings</button>
+      <div id="settings-status" class="status-message"></div>
+    </div>
+
+    <!-- Examples Tab -->
+    <div class="tab-content" id="examples-tab">
+      <h2>Email Examples</h2>
+      <p class="help-text">Save example emails to help the AI match your tone and style</p>
+
+      <div id="examples-list"></div>
+
+      <button id="add-example" class="btn btn-secondary">+ Add Example</button>
+
+      <div id="example-form" class="modal" style="display: none;">
+        <div class="modal-content">
+          <h3>Add Email Example</h3>
+          <div class="form-group">
+            <label for="example-name">Name (optional)</label>
+            <input type="text" id="example-name" placeholder="e.g., Professional response">
+          </div>
+          <div class="form-group">
+            <label for="example-text">Example Email</label>
+            <textarea id="example-text" rows="6" placeholder="Paste an example email that represents your preferred tone and style"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button id="save-example" class="btn btn-primary">Save Example</button>
+            <button id="cancel-example" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Tab -->
+    <div class="tab-content" id="instructions-tab">
+      <h2>Persistent Instructions</h2>
+      <p class="help-text">These instructions will be included with every email generation</p>
+
+      <div class="form-group">
+        <label for="global-instructions">Global Instructions</label>
+        <textarea id="global-instructions" rows="8" placeholder="Example:&#10;- Keep responses concise and professional&#10;- Always include a friendly greeting&#10;- Sign off with 'Best regards'&#10;- Avoid overly formal language"></textarea>
+      </div>
+
+      <button id="save-instructions" class="btn btn-primary">Save Instructions</button>
+      <div id="instructions-status" class="status-message"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
