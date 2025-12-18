@@ -81,9 +81,8 @@ Email content is only processed when you explicitly click a button ("Generate Re
 The Extension requires the following permissions:
 
 1. **storage**: To save your settings, API keys, instructions, and examples locally
-2. **activeTab**: To interact with the Gmail compose window when you click our buttons
-3. **https://mail.google.com/\***: To add buttons to Gmail's compose interface and read email context
-4. **API endpoints** (anthropic.com, openai.com, generativelanguage.googleapis.com): To make API calls to your chosen LLM provider
+2. **https://mail.google.com/\***: To add buttons to Gmail's compose interface and read email context
+3. **API endpoints** (anthropic.com, openai.com, generativelanguage.googleapis.com): To make API calls to your chosen LLM provider
 
 We only use these permissions for their stated purposes and do not access any data beyond what's necessary for the Extension's functionality.
 

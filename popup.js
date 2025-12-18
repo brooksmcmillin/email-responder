@@ -129,15 +129,33 @@ function renderExamples(examplesList) {
   examples.forEach((example, index) => {
     const div = document.createElement('div');
     div.className = 'example-item';
-    div.innerHTML = `
-      <div class="example-content">
-        <div class="example-name">${example.name || `Example ${index + 1}`}</div>
-        <div class="example-preview">${example.text.substring(0, 100)}...</div>
-      </div>
-      <div class="example-actions">
-        <button class="btn btn-danger" data-index="${index}">Delete</button>
-      </div>
-    `;
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'example-content';
+
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'example-name';
+    nameDiv.textContent = example.name || `Example ${index + 1}`;
+
+    const previewDiv = document.createElement('div');
+    previewDiv.className = 'example-preview';
+    previewDiv.textContent = example.text.substring(0, 100) + '...';
+
+    contentDiv.appendChild(nameDiv);
+    contentDiv.appendChild(previewDiv);
+
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'example-actions';
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn btn-danger';
+    deleteBtn.setAttribute('data-index', index);
+    deleteBtn.textContent = 'Delete';
+
+    actionsDiv.appendChild(deleteBtn);
+
+    div.appendChild(contentDiv);
+    div.appendChild(actionsDiv);
     container.appendChild(div);
   });
 

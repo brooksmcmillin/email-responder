@@ -3,12 +3,11 @@
   "name": "Gmail Response Assistant",
   "short_name": "Gmail AI Assistant",
   "version": "1.0.0",
-  "description": "AI-powered email response generator for Gmail using Claude, ChatGPT, or Gemini. Generate professional email responses or improve your drafts with AI assistance.",
-  "author": "YOUR_NAME_HERE",
-  "homepage_url": "https://YOUR_GITHUB_OR_WEBSITE_HERE",
+  "description": "AI-powered email assistant for Gmail. Generate and improve responses using Claude, ChatGPT, or Gemini.",
+  "author": "Brooks McMillin",
+  "homepage_url": "https://github.com/brooksmcmillin/email-responder",
   "permissions": [
-    "storage",
-    "activeTab"
+    "storage"
   ],
   "host_permissions": [
     "https://mail.google.com/*",

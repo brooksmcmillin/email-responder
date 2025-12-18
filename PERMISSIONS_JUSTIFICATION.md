@@ -21,21 +21,7 @@ This document explains why the Gmail Response Assistant extension requires each 
 - `popup.js`: Lines where we save/load settings, examples, and instructions
 - `background.js`: Reading settings to make API calls
 
-### 2. `activeTab`
-
-**Why it's needed:**
-- To interact with the currently active Gmail compose window
-- To insert generated/improved text into the email compose area
-
-**How it's used:**
-- Only activates when the user is on mail.google.com
-- Only accesses the page when user explicitly clicks our buttons
-- Does not run on any other websites
-
-**Relevant code:**
-- `content.js`: Inserting text into Gmail compose window (`insertTextIntoCompose` function)
-
-### 3. Host Permission: `https://mail.google.com/*`
+### 2. Host Permission: `https://mail.google.com/*`
 
 **Why it's needed:**
 - To inject our content script into Gmail pages
@@ -51,7 +37,7 @@ This document explains why the Gmail Response Assistant extension requires each 
 - `content.js`: Entire file - adds buttons, reads context, inserts responses
 - `manifest.json`: Content script only runs on mail.google.com
 
-### 4. Host Permission: `https://api.anthropic.com/*`
+### 3. Host Permission: `https://api.anthropic.com/*`
 
 **Why it's needed:**
 - To make API calls to Claude (Anthropic's AI service)
@@ -65,7 +51,7 @@ This document explains why the Gmail Response Assistant extension requires each 
 **Relevant code:**
 - `background.js`: `callClaudeAPI` function (lines ~107-134)
 
-### 5. Host Permission: `https://api.openai.com/*`
+### 4. Host Permission: `https://api.openai.com/*`
 
 **Why it's needed:**
 - To make API calls to ChatGPT (OpenAI's AI service)
@@ -79,7 +65,7 @@ This document explains why the Gmail Response Assistant extension requires each 
 **Relevant code:**
 - `background.js`: `callOpenAIAPI` function (lines ~136-163)
 
-### 6. Host Permission: `https://generativelanguage.googleapis.com/*`
+### 5. Host Permission: `https://generativelanguage.googleapis.com/*`
 
 **Why it's needed:**
 - To make API calls to Gemini (Google's AI service)
